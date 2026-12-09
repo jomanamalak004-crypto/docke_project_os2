@@ -1,0 +1,16 @@
+on:
+  push:
+    branches:
+      - master
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: "docker login"
+        run: docker login --username "${{ secrets.DOCKER_USERNAME }}" --password "${{ secrets.DOCKER_PASSWORD }}"
+      - name: "build docker image"
+        run: docker build -t "${{ secrets.DOCKER_USERNAME }}"/my-to-do-list:latest .
+          
+      - name: "push to dockerhub"
+        run: docker push "${{ secrets.DOCKER_USERNAME }}"/my-to-do-list:latest   

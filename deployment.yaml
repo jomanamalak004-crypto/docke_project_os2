@@ -1,21 +1,27 @@
-appVersion: app/v1
+apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: my-deployment
+
 spec:
-  selector:
-    matchlabels:
-      label-name: to-do-list
   replicas: 3
+
+  selector:
+    matchLabels:
+      label-name: to-do-list
+
   template:
-    metadate: 
-      name: my_pod
-      labels: to-do-list
+    metadata:
+      labels:
+        label-name: to-do-list
+
     spec:
-      container:
-        -name : my-container
-        image : my-image
+      containers:
+        - name: my-container
+          image: YOUR_DOCKER_USERNAME/my-to-do-list:latest
+
           resources:
             limits:
               memory: "512Mi"
-              cpu: "1"  
+              cpu: "1" 
