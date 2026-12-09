@@ -12,5 +12,5 @@ jobs:
       - name: "build docker image"
         run: docker build -t "${{ secrets.DOCKER_USERNAME }}"/my-to-do-list:latest .
           
-      - name: "push to dockerhub"
+      - name: "push to Dockerhub"
         run: docker push "${{ secrets.DOCKER_USERNAME }}"/my-to-do-list:latest   
