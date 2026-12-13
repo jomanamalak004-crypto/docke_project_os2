@@ -3,39 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Do List</title>
-    <link rel="stylesheet" href="style.css">
+    <title>My To-Do List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            max-width: 90%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c4ab6;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6c4ab6;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f5ff;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        li span {
+            cursor: pointer;
+            word-break: break-word;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            margin-left: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+    </style>
 </head>
+
 <body>
+
     <div class="container">
-        <div class="stats-container">
-            <div class="detailes">
-                <h1> My To Do App</h1>
-                <p>Keep it up!</p>
 
+        <h1>My To-Do List</h1>
 
-                <div id="progressBar">
-                    <div id="progress"></div>
-                </div>
-            </div>
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Enter a new task">
 
-
-            <div class="stats-numbers">
-                <p id="numbers">2/3</p>
-            </div>
+            <button onclick="addTask()">Add</button>
         </div>
 
-        <form action="">
-            <input id="taskInput" type="text" placeholder="write your task ">
-            <button id="newTask" type="submit">+</button>
-        </form>
+        <ul id="taskList"></ul>
 
-        <ul class="task-list"></ul>
     </div>
 
+    <script>
+        function addTask() {
 
+            const input = document.getElementById("taskInput");
+            const taskText = input.value.trim();
 
-    <script src="app.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            const span = document.createElement("span");
+            span.textContent = taskText;
+
+            span.onclick = function () {
+                span.classList.toggle("completed");
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-btn";
+
+            deleteButton.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(span);
+            li.appendChild(deleteButton);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
 </body>
 </html>
